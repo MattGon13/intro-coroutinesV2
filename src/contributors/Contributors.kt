@@ -3,6 +3,7 @@ package contributors
 import contributors.Contributors.LoadingStatus.*
 import contributors.Variant.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.StateFlow
 import tasks.*
 import java.awt.event.ActionListener
 import javax.swing.SwingUtilities
@@ -21,6 +22,8 @@ enum class Variant {
 }
 
 interface Contributors: CoroutineScope {
+
+    val loadingState : StateFlow<LoadingStateData>
 
     val job: Job
 

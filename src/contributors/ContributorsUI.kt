@@ -1,6 +1,9 @@
 package contributors
 
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.awt.Dimension
 import java.awt.GridBagConstraints
 import java.awt.GridBagLayout
@@ -33,6 +36,11 @@ class ContributorsUI : JFrame("GitHub Contributors"), Contributors {
     private val loadingStatus = JLabel("Start new loading", loadingIcon, SwingConstants.CENTER)
 
     override val job = Job()
+
+    private val _loadingState = MutableStateFlow (Contributors . LoadingStateData ())
+
+    override val loadingState : StateFlow<Contributors.LoadingStateData> =
+        _loadingState.asStateFlow ()
 
     init {
         // Create UI

@@ -113,7 +113,14 @@ interface Contributors: CoroutineScope {
         }
     }
 
-    private enum class LoadingStatus { COMPLETED, CANCELED, IN_PROGRESS }
+    enum class LoadingStatus { COMPLETED, CANCELED, IN_PROGRESS, INIT }
+
+    data class LoadingStateData (
+        val status : LoadingStatus = LoadingStatus .INIT ,
+        val startTime : Long ? = null ,
+        val elapsedTime : String = ""
+    )
+
 
     private fun clearResults() {
         updateContributors(listOf())
@@ -147,6 +154,7 @@ interface Contributors: CoroutineScope {
                     COMPLETED -> "completed in $time"
                     IN_PROGRESS -> "in progress $time"
                     CANCELED -> "canceled"
+                    INIT -> "init"
                 }
         setLoadingStatus(text, status == IN_PROGRESS)
     }

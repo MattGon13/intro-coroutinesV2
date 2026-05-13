@@ -136,10 +136,13 @@ interface Contributors: CoroutineScope {
         startTime: Long,
         completed: Boolean = true
     ) {
-        updateContributors(users)
-        updateLoadingStatus(if (completed) COMPLETED else IN_PROGRESS, startTime)
-        if (completed) {
-            setActionsStatus(newLoadingEnabled = true)
+        updateContributors ( users )
+        val status = if ( completed ) COMPLETED else IN_PROGRESS
+        val elapsedTime = calculateElapsedTime ( startTime )
+        updateLoadingStatus ( LoadingStateData ( status = status , startTime =
+            startTime , elapsedTime = elapsedTime ) )
+        if ( completed ) {
+            setActionsStatus ( newLoadingEnabled = true )
         }
     }
 
@@ -197,6 +200,13 @@ interface Contributors: CoroutineScope {
         }
     }
 
+    private fun calculateElapsedTime ( startTime: Long ): String {
+        val time = System.currentTimeMillis() - startTime
+        return "${(time / 1000)}.${time % 1000 / 100} sec"
+    }
+
+    fun updateLoadingStatus ( newStatus : LoadingStateData )
+
     fun getSelectedVariant(): Variant
 
     fun updateContributors(users: List<User>)
@@ -216,4 +226,6 @@ interface Contributors: CoroutineScope {
     fun setParams(params: Params)
 
     fun getParams(): Params
+
+    fun observeLoadingStatus()
 }
